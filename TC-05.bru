@@ -1,0 +1,33 @@
+meta {
+  name: TC-05
+  type: http
+  seq: 6
+}
+
+get {
+  url: https://openlibrary.org/search.json?q=java&limit=5
+  body: none
+  auth: inherit
+}
+
+params:query {
+  q: java
+  limit: 5
+}
+
+assert {
+  res.status: eq 200
+  res.body.docs.length: eq 5
+}
+
+tests {
+  test("TC-05: Verifikasi Limit 5 Data", function() {
+    expect(res.status).to.equal(200);
+    expect(res.body.docs.length).to.equal(5);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

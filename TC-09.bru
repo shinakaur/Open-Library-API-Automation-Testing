@@ -1,0 +1,33 @@
+meta {
+  name: TC-09
+  type: http
+  seq: 10
+}
+
+get {
+  url: https://openlibrary.org/search.json?q=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  q: 
+}
+
+assert {
+  res.status: eq 200
+  res.body.docs: isArray
+}
+
+tests {
+  test("TC-09: Verifikasi Ketahanan Input Kosong", function() {
+    expect(res.status).to.equal(200);
+    // Memastikan hasil pencarian didefinisikan sebagai array
+    expect(res.body.docs).to.be.an('array');
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

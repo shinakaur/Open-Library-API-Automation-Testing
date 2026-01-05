@@ -1,0 +1,30 @@
+meta {
+  name: TC-08
+  type: http
+  seq: 9
+}
+
+get {
+  url: https://covers.openlibrary.org/b/isbn/9780140328721-M.jpg
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+  res.headers['content-type']: contains image
+}
+
+tests {
+  test("TC-08: Verifikasi Akses Cover Buku", function() {
+    expect(res.status).to.equal(200);
+    // Cek apakah header memberikan format image
+    const contentType = res.headers['content-type'];
+    expect(contentType).to.contain('image');
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

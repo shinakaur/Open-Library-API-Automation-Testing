@@ -1,0 +1,40 @@
+meta {
+  name: TC-10
+  type: http
+  seq: 11
+}
+
+get {
+  url: https://openlibrary.org/search.json?q=lord&fields=title,author_name
+  body: none
+  auth: inherit
+}
+
+params:query {
+  q: lord
+  fields: title,author_name
+}
+
+assert {
+  res.status: eq 200
+  res.body.docs[0].title: contains Lord
+  res.body.docs[0].isbn: isUndefined
+}
+
+tests {
+  test("TC-10: Verifikasi Fungsionalitas Filter Field", function() {
+    const book = res.body.docs[0];
+    
+    // Memastikan field yang diminta muncul
+    expect(book).to.have.property('title');
+    expect(book).to.have.property('author_name');
+    
+    // Memastikan field lain tidak muncul (Efisien)
+    expect(book.isbn).to.be.undefined;
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,29 @@
+meta {
+  name: TC-13
+  type: http
+  seq: 14
+}
+
+get {
+  url: https://openlibrary.org/authors/OL26320A.json
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+  res.body.key: contains OL26320A
+}
+
+tests {
+  test("TC-13: Verifikasi Fungsionalitas Author Key", function() {
+    expect(res.status).to.equal(200);
+    // Memastikan field 'key' ada dan isinya benar
+    expect(res.body.key).to.include("OL26320A");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

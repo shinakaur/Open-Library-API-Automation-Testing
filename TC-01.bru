@@ -1,0 +1,44 @@
+meta {
+  name: TC-01
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://openlibrary.org/search.json?title=the+lord+of+the+rings
+  body: none
+  auth: inherit
+}
+
+params:query {
+  title: the+lord+of+the+rings
+}
+
+assert {
+  res.status: eq 200
+  res.body.docs[0].author_name[0]: contains J.R.R
+}
+
+tests {
+  // Validasi Status Code
+  test("TC-01: Status code harus 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  
+  // Validasi Konten JSON
+  test("TC-01: Verifikasi Penulis adalah J.R.R. Tolkien", function() {
+    const data = res.body;
+    // Bruno langsung mengakses body tanpa perlu memanggil fungsi .json() lagi
+    expect(data.docs[0].author_name[0]).to.include("J.R.R. Tolkien");
+  });
+  
+  // Validasi Keberadaan Data
+  test("TC-01: Memastikan jumlah pencarian ditemukan", function() {
+    expect(res.body.numFound).to.be.greaterThan(0);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

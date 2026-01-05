@@ -1,0 +1,28 @@
+meta {
+  name: TC-04
+  type: http
+  seq: 5
+}
+
+get {
+  url: https://openlibrary.org/isbn/0000000000.json
+  body: none
+  auth: inherit
+}
+
+script:post-response {
+  test("TC-04: Status code harus 404", function() {
+    // Gunakan res.status untuk Bruno versi terbaru
+    expect(res.status).to.equal(404);
+  });
+  
+  test("Memastikan server merespon (HTML Error)", function() {
+    // Karena body ternyata berisi HTML, kita cek tipenya saja
+    expect(res.body).to.be.a('string');
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

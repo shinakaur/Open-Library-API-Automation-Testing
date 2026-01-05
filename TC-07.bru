@@ -1,0 +1,31 @@
+meta {
+  name: TC-07
+  type: http
+  seq: 8
+}
+
+get {
+  url: https://openlibrary.org/subjects/love.json
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+  res.body.name: eq love
+  res.body.works.length: gt 0
+}
+
+tests {
+  test("TC-07: Verifikasi Fungsionalitas Subjek", function() {
+    expect(res.status).to.equal(200);
+    expect(res.body.name).to.equal("love");
+    expect(res.body.works).to.be.an('array');
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

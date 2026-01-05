@@ -1,0 +1,30 @@
+meta {
+  name: TC-02
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://openlibrary.org/search.json?title=the+hobbit
+  body: none
+  auth: inherit
+}
+
+params:query {
+  title: the+hobbit
+}
+
+assert {
+  res.body.docs[0].title: contains The Hobbit
+}
+
+tests {
+  test("TC-02: Judul buku sesuai", function() {
+    expect(res.body.docs[0].title).to.include("The Hobbit");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

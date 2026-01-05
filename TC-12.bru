@@ -1,0 +1,33 @@
+meta {
+  name: TC-12
+  type: http
+  seq: 13
+}
+
+get {
+  url: https://openlibrary.org/search.json?q=harry+potter
+  body: none
+  auth: inherit
+}
+
+params:query {
+  q: harry+potter
+}
+
+assert {
+  res.status: eq 200
+  res.body.docs[0].first_publish_year: isNumber
+}
+
+tests {
+  test("TC-12: Verifikasi Integritas Tipe Data", function() {
+    expect(res.status).to.equal(200);
+    // Memastikan field tahun terbit bertipe number agar bisa diolah secara matematis
+    expect(res.body.docs[0].first_publish_year).to.be.a('number');
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

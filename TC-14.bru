@@ -1,0 +1,33 @@
+meta {
+  name: TC-14
+  type: http
+  seq: 15
+}
+
+get {
+  url: https://openlibrary.org/search.json?q=zxyvut123
+  body: none
+  auth: inherit
+}
+
+params:query {
+  q: zxyvut123
+}
+
+assert {
+  res.status: eq 200
+  res.body.numFound: eq 0
+}
+
+tests {
+  test("TC-14: Verifikasi Hasil Pencarian Kosong", function() {
+    expect(res.status).to.equal(200);
+    // Memastikan sistem tidak mengembalikan data acak yang tidak relevan
+    expect(res.body.numFound).to.equal(0);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,38 @@
+meta {
+  name: TC-03
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://openlibrary.org/isbn/9780140328721.json
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+  res.body.title: contains Fantastic Mr. Fox
+  res.body.isbn_13[0]: eq '9780140328721'
+}
+
+tests {
+  test("TC-03: Status code is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  
+  test("TC-03: Verifikasi Judul Buku", function() {
+    // Bruno membaca body secara otomatis
+    expect(res.body.title).to.exist;
+    expect(res.body.title).to.include("Fantastic Mr. Fox");
+  });
+  
+  test("TC-03: Validasi ISBN-13", function() {
+    expect(res.body.isbn_13[0]).to.equal("9780140328721");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
